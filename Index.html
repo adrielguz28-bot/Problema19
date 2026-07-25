@@ -1,0 +1,839 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razones de Cambio - Cálculo Diferencial PUCMM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Modern Academic Dark Navy Theme */
+        * {
+            box-sizing: border-box;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+        }
+
+        body {
+            background-color: #020617;
+            display: grid;
+            gap: 24px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px 0;
+            place-items: center;
+            font-family: 'Lato', sans-serif;
+            color: #f1f5f9;
+        }
+
+        .slide-container {
+            align-items: flex-start;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 720px;
+            justify-content: flex-start;
+            overflow: hidden;
+            padding: 50px 60px;
+            position: relative;
+            width: 1280px;
+            border: 1px solid #334155;
+        }
+
+        /* Decorative Abstract Background Shapes */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(15, 23, 42, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(15, 23, 42, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Typography */
+        .slide-container h1,
+        .slide-container h2,
+        .slide-container h3 {
+            color: #ffffff;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        .slide-container h1 {
+            font-size: 52px;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+        }
+
+        .slide-container .slide-title {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: left;
+            width: 100%;
+            color: #38bdf8;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .slide-container h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #f8fafc;
+        }
+
+        .slide-container p,
+        .slide-container li,
+        .slide-container .subtitle,
+        .slide-container th,
+        .slide-container td {
+            color: #cbd5e1;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .slide-container .subtitle {
+            font-weight: 400;
+            font-size: 20px;
+            color: #94a3b8;
+            margin-top: 15px;
+        }
+
+        .slide-container .content-area {
+            align-items: flex-start;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Layouts */
+        .title-layout {
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .badge {
+            background-color: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+            background: rgba(30, 41, 59, 0.6);
+            padding: 20px 35px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            width: 85%;
+        }
+
+        .member-item {
+            text-align: left;
+            font-size: 16px;
+            color: #e2e8f0;
+        }
+
+        .member-item strong {
+            color: #38bdf8;
+        }
+
+        .two-column {
+            align-items: stretch;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            width: 100%;
+        }
+
+        .two-column.tiled > div {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            border: 1px solid #334155;
+            padding: 28px;
+            text-align: left;
+        }
+
+        .two-column.tiled h3 {
+            color: #38bdf8;
+            font-size: 22px;
+        }
+
+        .image-wrapper {
+            border-radius: 12px;
+            height: 380px;
+            overflow: hidden;
+            width: 100%;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-wrapper img {
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .tiled-content {
+            align-items: stretch;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .tile {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 28px;
+            text-align: left;
+        }
+
+        .tile .icon {
+            color: #38bdf8;
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .highlight-numbers-layout {
+            align-items: center;
+        }
+
+        .highlight-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #38bdf8;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .highlight-numbers-layout .number {
+            color: #38bdf8;
+            font-size: 80px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .highlight-numbers-layout .number-label {
+            font-size: 20px;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        /* Section Title Layout */
+        .section-title-layout {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-title-layout h2 {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .section-title-layout p {
+            font-size: 20px;
+            margin: 0 auto;
+            max-width: 750px;
+            color: #94a3b8;
+        }
+
+        .section-title-layout hr {
+            background-color: #38bdf8;
+            border: none;
+            height: 4px;
+            margin: 25px auto;
+            width: 80px;
+            border-radius: 2px;
+        }
+
+        /* Table Styling */
+        .table-layout {
+            width: 100%;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            border: 1px solid #334155;
+            overflow: hidden;
+        }
+
+        .table-layout table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .table-layout th,
+        .table-layout td {
+            border-bottom: 1px solid #334155;
+            padding: 18px 24px;
+            text-align: left;
+        }
+
+        .table-layout th {
+            background-color: rgba(15, 23, 42, 0.8);
+            color: #38bdf8;
+            font-size: 19px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .table-layout tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-layout tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Bleed Image Layout */
+        .slide-container.bleed-image-layout {
+            align-items: start;
+            display: grid;
+            gap: 40px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding: 0;
+        }
+
+        .slide-container.bleed-image-layout > .content-container {
+            padding: 50px 0 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .slide-container.bleed-image-layout > .image-container {
+            height: 100%;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .slide-container.bleed-image-layout img.bleed-image-side {
+            border-radius: 0 16px 16px 0;
+            display: block;
+            height: 720px;
+            object-fit: cover;
+            object-position: center;
+            width: 100%;
+        }
+
+        /* Math Containers */
+        .math-box {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #38bdf8;
+            border-radius: 10px;
+            padding: 16px 24px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Q&A Layout */
+        .qa-layout {
+            margin: 0 auto;
+            text-align: center;
+            width: 100%;
+            align-self: center;
+        }
+
+        .qa-layout h2 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .qa-layout p {
+            font-size: 22px;
+            color: #94a3b8;
+        }
+
+        .qa-layout .contact-info {
+            color: #38bdf8;
+            font-size: 19px;
+            margin-top: 35px;
+            font-weight: 600;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+    </style>
+<style>
+  .lms-source-label {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #e0e0e0;
+    color: #333333;
+    border-radius: 10px;
+    padding: 4px 4px;
+    font-family: sans-serif;
+    font-size: 10px;
+    pointer-events: none;
+    font-weight: 500;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+</style><style>
+  :where(.slide-attributions) {
+    padding: 60px;
+  }
+  .attribution-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .attribution-list__item {
+    align-items: center;
+    border-bottom: 1px solid #757575;
+    display: grid;
+    gap: 25px;
+    grid-template-columns: 90px 1fr;
+    padding: 15px 0;
+    margin: 0 !important;
+  }
+  .attribution-list__item::before {
+    display: none;
+  }
+  .attribution-list__item::after {
+    display: none;
+  }
+  .attribution-list__item:last-child {
+    border-bottom: none;
+  }
+  .attribution-list__item .attribution__thumbnail {
+    height: 50px;
+    width: 90px;
+  }
+  .attribution__thumbnail .attribution__thumbnail__image {
+    border-radius: 8px;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+  .attribution__details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .attribution__details .attribution__raw-url {
+    color: inherit;
+    font-size: 13px;
+    margin: 0;
+    word-break: break-all;
+  }
+  .attribution__details .attribution__title {
+    color: inherit;
+    font-size: 16px;
+    margin: 0;
+  }
+  .attribution__details .attribution__title > .attribution__link {
+    color: #4f46e5;
+    text-decoration: none;
+  }
+</style></head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <!-- University presentation title slide with academic metadata -->
+    <div class="title-layout">
+        <div class="badge">Pontificia Universidad Católica Madre y Maestra</div>
+        <h1 style="font-size: 42px; margin-bottom: 10px;">Razones de Cambio en las Ciencias Naturales y Sociales</h1>
+        <p class="subtitle" style="font-size: 22px; color: #38bdf8; margin: 0 0 20px 0;">Cálculo Diferencial | Asignación Práctica</p>
+        
+        <p style="font-size: 16px; color: #94a3b8; margin-bottom: 5px;"><strong>Profesor:</strong> José Bitsmar Núñez | <strong>Sección:</strong> CST1-1920-4510</p>
+        
+        <div class="members-grid">
+            <div class="member-item"><strong>Lorenny Lopez</strong> - 10169238</div>
+            <div class="member-item"><strong>Anthony Estevez</strong> - 10163850</div>
+            <div class="member-item"><strong>Elian Perdomo</strong> - 10168829</div>
+            <div class="member-item"><strong>Adriel Guzman</strong> - 10169243</div>
+            <div class="member-item"><strong>Francisco Rafael Jaquez</strong> - 10143674</div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: Section_Title -->
+<div class="slide-container" id="slide2">
+    <!-- Section break introducing Problem Presentation -->
+    <div class="section-title-layout">
+        <div class="badge">Sección 1</div>
+        <h2>Presentación del Problema</h2>
+        <hr>
+        <p>Estudio de la corriente eléctrica como razón de cambio instantánea de la carga respecto al tiempo en un conductor físico.</p>
+    </div>
+</div>
+
+<!-- Slide 3: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide3">
+    <!-- Statement and problem questions -->
+    <h2 class="slide-title">Enunciado del Problema y Preguntas</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3><i class="fa-solid fa-bolt" style="margin-right: 10px;"></i>Enunciado Físico</h3>
+                <p>La cantidad de carga <strong>Q</strong>, en coulombs (C), que ha pasado por un punto de un alambre hasta el tiempo <strong>t</strong> (en segundos) se expresa como:</p>
+                <div class="math-box">
+                    <math display="math" style="display: math; font-size: 22px; color: #38bdf8;">
+                        <mrow>
+                            <mi>Q</mi><mo>(</mo><mi>t</mi><mo>)</mo>
+                            <mo>=</mo>
+                            <msup><mi>t</mi><mn>3</mn></msup>
+                            <mo>−</mo>
+                            <mn>2</mn><msup><mi>t</mi><mn>2</mn></msup>
+                            <mo>+</mo>
+                            <mn>6</mn><mi>t</mi>
+                            <mo>+</mo>
+                            <mn>2</mn>
+                        </mrow>
+                    </math>
+                </div>
+                <p style="font-size: 15px; color: #94a3b8;">Función cúbica polinomial que modela la acumulación de carga eléctrica en función del tiempo.</p>
+            </div>
+            <div>
+                <h3><i class="fa-solid fa-circle-question" style="margin-right: 10px;"></i>Preguntas a Resolver</h3>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 15px; background: rgba(15, 23, 42, 0.5); padding: 12px; border-radius: 8px;">
+                        <strong style="color: #38bdf8;">a)</strong> Encuentre la corriente cuando <math display="math" style="display: math;"><mrow><mi>t</mi><mo>=</mo><mn>0.5</mn></mrow></math> segundos.
+                    </li>
+                    <li style="margin-bottom: 15px; background: rgba(15, 23, 42, 0.5); padding: 12px; border-radius: 8px;">
+                        <strong style="color: #38bdf8;">b)</strong> Encuentre la corriente cuando <math display="math" style="display: math;"><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math> segundo.
+                    </li>
+                    <li style="background: rgba(15, 23, 42, 0.5); padding: 12px; border-radius: 8px;">
+                        <strong style="color: #38bdf8;">c)</strong> ¿En qué momento la corriente es la más baja (mínimo local)?
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Bleed_Image_Right -->
+<div class="slide-container bleed-image-layout" id="slide4">
+    <!-- Conceptualization with bleed visual -->
+    <div class="content-container">
+        <h2 class="slide-title" style="border: none; padding: 0;">Paso 1: Conceptualización</h2>
+        <div class="content-area">
+            <h3>¿Qué es la Corriente Eléctrica?</h3>
+            <p>La corriente eléctrica (<math display="math" style="display: math;"><mrow><mi>I</mi></mrow></math>) representa la velocidad instantánea a la que fluye la carga a través de una superficie conductora.</p>
+            <div class="math-box" style="justify-content: left;">
+                <math display="math" style="display: math; font-size: 24px; color: #38bdf8;">
+                    <mrow>
+                        <mi>I</mi><mo>(</mo><mi>t</mi><mo>)</mo>
+                        <mo>=</mo>
+                        <mfrac>
+                            <mrow><mi>d</mi><mi>Q</mi></mrow>
+                            <mrow><mi>d</mi><mi>t</mi></mrow>
+                        </mfrac>
+                    </mrow>
+                </math>
+            </div>
+            <p><strong>Unidad de medida:</strong> El Amperio (A), donde <math display="math" style="display: math;"><mrow><mn>1</mn><mtext> A</mtext><mo>=</mo><mn>1</mn><mtext> C/s</mtext></mrow></math>. Corresponde al flujo neto de un coulomb por segundo.</p>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" alt="Electric current wire flow concept" src="https://media.geeksforgeeks.org/wp-content/uploads/20221021172109/ChemicalEffectsofElectricCurrent1.png">
+    </div>
+</div>
+
+<!-- Slide 5: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide5">
+    <!-- Derivation steps for function I(t) -->
+    <h2 class="slide-title">Paso 2: Obtención de la Función I(t)</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Derivación de Q(t)</h3>
+                <p>Aplicando las reglas operatorias de la derivada (potencia, suma y constante):</p>
+                <div class="math-box">
+                    <math display="math" style="display: math; font-size: 20px; color: #38bdf8;">
+                        <mrow>
+                            <mi>I</mi><mo>(</mo><mi>t</mi><mo>)</mo>
+                            <mo>=</mo>
+                            <mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+                            <mo>=</mo>
+                            <mn>3</mn><msup><mi>t</mi><mn>2</mn></msup>
+                            <mo>−</mo>
+                            <mn>4</mn><mi>t</mi>
+                            <mo>+</mo>
+                            <mn>6</mn>
+                        </mrow>
+                    </math>
+                </div>
+                <p>La función resultante es una <strong>parábola cuadrática</strong> que representa la intensidad del flujo eléctrico en cualquier tiempo <math display="math" style="display: math;"><mrow><mi>t</mi></mrow></math>.</p>
+            </div>
+            <div>
+                <h3>Justificación Paso a Paso</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color: #38bdf8; margin-right: 8px;"></i>Derivada de <math display="math" style="display: math;"><mrow><msup><mi>t</mi><mn>3</mn></msup></mrow></math> es <math display="math" style="display: math;"><mrow><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup></mrow></math></li>
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color: #38bdf8; margin-right: 8px;"></i>Derivada de <math display="math" style="display: math;"><mrow><mo>−</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup></mrow></math> es <math display="math" style="display: math;"><mrow><mo>−</mo><mn>4</mn><mi>t</mi></mrow></math></li>
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color: #38bdf8; margin-right: 8px;"></i>Derivada de <math display="math" style="display: math;"><mrow><mn>6</mn><mi>t</mi></mrow></math> es <math display="math" style="display: math;"><mrow><mn>6</mn></mrow></math></li>
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color: #38bdf8; margin-right: 8px;"></i>Derivada del término constante <math display="math" style="display: math;"><mrow><mn>2</mn></mrow></math> es <math display="math" style="display: math;"><mrow><mn>0</mn></mrow></math></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Highlighted_Numbers -->
+<div class="slide-container" id="slide6">
+    <!-- Step 3 & 4 Calculation for t=0.5 and t=1 -->
+    <h2 class="slide-title">Pasos 3 y 4: Evaluación de Corriente</h2>
+    <div class="content-area">
+        <div class="two-column highlight-numbers-layout">
+            <div class="highlight-card">
+                <div class="number">4.75 A</div>
+                <div class="number-label">Corriente a los t = 0.5 s</div>
+                <p style="font-size: 15px; color: #94a3b8; margin-top: 10px;">
+                    <math display="math" style="display: math;"><mrow><mi>I</mi><mo>(</mo><mn>0.5</mn><mo>)</mo><mo>=</mo><mn>3</mn><msup><mrow><mo>(</mo><mn>0.5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>(</mo><mn>0.5</mn><mo>)</mo><mo>+</mo><mn>6</mn><mo>=</mo><mn>4.75</mn><mtext> A</mtext></mrow></math>
+                </p>
+            </div>
+            <div class="highlight-card">
+                <div class="number">5.00 A</div>
+                <div class="number-label">Corriente a los t = 1.0 s</div>
+                <p style="font-size: 15px; color: #94a3b8; margin-top: 10px;">
+                    <math display="math" style="display: math;"><mrow><mi>I</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>3</mn><msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>(</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>6</mn><mo>=</mo><mn>5.00</mn><mtext> A</mtext></mrow></math>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Image_Right_Text_Left -->
+<div class="slide-container" id="slide7">
+    <!-- Step 5 Optimization finding minimum -->
+    <h2 class="slide-title">Paso 5: Mínimo de Corriente (Optimización)</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>Punto Crítico: Derivada de I(t)</h3>
+                <p>Para hallar la corriente mínima, derivamos <math display="math" style="display: math;"><mrow><mi>I</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></math> e igualamos a cero:</p>
+                <div class="math-box">
+                    <math display="math" style="display: math; font-size: 18px; color: #38bdf8;">
+                        <mrow>
+                            <mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+                            <mo>=</mo>
+                            <mn>6</mn><mi>t</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn>
+                            <mo> </mo><mo>⇒</mo><mo> </mo>
+                            <mi>t</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac>
+                            <mo>≈</mo>
+                            <mn>0.667</mn><mtext> s</mtext>
+                        </mrow>
+                    </math>
+                </div>
+                <h3>Valor de Corriente Mínima</h3>
+                <div class="math-box">
+                    <math display="math" style="display: math; font-size: 18px; color: #38bdf8;">
+                        <mrow>
+                            <mi>I</mi><mo>(</mo><2</mo><mo>/</mo><3</mo><mo>)</mo>
+                            <mo>=</mo>
+                            <mn>3</mn><msup><mrow><mo>(</mo><2</mo><mo>/</mo><3</mo><mo>)</mo></mrow><mn>2</mn></msup>
+                            <mo>−</mo><mn>4</mn><mo>(</mo><2</mo><mo>/</mo><3</mo><mo>)</mo><mo>+</mo><mn>6</mn>
+                            <mo>=</mo>
+                            <mfrac><mn>14</mn><mn>3</mn></mfrac>
+                            <mo>≈</mo>
+                            <mn>4.67</mn><mtext> A</mtext>
+                        </mrow>
+                    </math>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img alt="Mathematical analysis graph concept" src="http://www.malinc.se/math/iframeImages/c_diffatpoint.png">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Table -->
+<div class="slide-container" id="slide8">
+    <!-- Results summary table and physical analysis -->
+    <h2 class="slide-title">Tabla Resumen y Análisis Físico</h2>
+    <div class="content-area">
+        <div class="table-layout" style="margin-bottom: 25px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tiempo (segundos)</th>
+                        <th>Corriente Instantánea (Amperes)</th>
+                        <th>Estado / Comportamiento Físico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0.50 s</td>
+                        <td>4.75 A</td>
+                        <td>Disminuyendo hacia el punto mínimo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>0.667 s (2/3 s)</strong></td>
+                        <td><strong style="color: #38bdf8;">4.67 A</strong></td>
+                        <td><strong style="color: #38bdf8;">Corriente Mínima Absoluta (Punto Crítico)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>1.00 s</td>
+                        <td>5.00 A</td>
+                        <td>En fase de crecimiento continuo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="background: rgba(30, 41, 59, 0.6); padding: 15px 20px; border-radius: 8px; border-left: 4px solid #38bdf8;">
+            <strong>Análisis:</strong> La función adopta un perfil parabólico convexo. Durante los primeros 0.667s la corriente decrece levemente hasta alcanzar un mínimo de 4.67 A, y posteriormente retoma una curva ascendente.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 9: Section_Title -->
+<div class="slide-container" id="slide9">
+    <!-- Section break introducing Group Reflection -->
+    <div class="section-title-layout">
+        <div class="badge">Sección 2</div>
+        <h2>Reflexión Grupal</h2>
+        <hr>
+        <p>Análisis conceptual sobre el rol de las derivadas en la ingeniería, física y fenómenos multidisciplinarios.</p>
+    </div>
+</div>
+
+<!-- Slide 10: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide10">
+    <!-- Group reflection items 1 & 2 -->
+    <h2 class="slide-title">Aplicación e Importancia de la Corriente</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-calculator"></i></div>
+                <h3>¿Cómo se aplicó la derivada?</h3>
+                <p>Transformó una cantidad acumulada estática (<math display="math" style="display: math;"><mrow><mi>Q</mi></mrow></math>) en una razón de cambio dinámica (<math display="math" style="display: math;"><mrow><mi>I</mi></mrow></math>). Además, mediante la segunda derivada se localizaron los puntos de optimización del circuito.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-microchip"></i></div>
+                <h3>¿Por qué es importante la corriente?</h3>
+                <p>Fundamental para el diseño de circuitos, prevención de sobrecargas térmicas, seguridad eléctrica y cálculo de potencia instantánea (<math display="math" style="display: math;"><mrow><mi>P</mi><mo>=</mo><mi>V</mi><mo>·</mo><mi>I</mi></mrow></math>).</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Razones de Cambio</h3>
+                <p>Permiten pasar de estimaciones promedio en intervalos (<math display="math" style="display: math;"><mrow><mi>Δ</mi><mi>y</mi><mo>/</mo><mi>Δ</mi><mi>x</mi></mrow></math>) a valores exactos instantáneos, clave para predecir el comportamiento dinámico.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide11">
+    <!-- Multidisciplinary Applications -->
+    <h2 class="slide-title">Aplicaciones Multidisciplinarias</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3><i class="fa-solid fa-heart-pulse" style="color: #38bdf8; margin-right: 10px;"></i>Ciencias Naturales y Salud</h3>
+                <ul>
+                    <li><strong>Medicina:</strong> Tasa de absorción de medicamentos y ritmo cardíaco.</li>
+                    <li><strong>Biología:</strong> Tasa de crecimiento poblacional y velocidad enzimática.</li>
+                    <li><strong>Medio Ambiente:</strong> Velocidad de propagación de contaminantes en agua y aire.</li>
+                </ul>
+            </div>
+            <div>
+                <h3><i class="fa-solid fa-building-columns" style="color: #38bdf8; margin-right: 10px;"></i>Ciencias Sociales y Tecnología</h3>
+                <ul>
+                    <li><strong>Economía:</strong> Costo marginal y elasticidad de oferta/demanda.</li>
+                    <li><strong>Ingeniería:</strong> Flujo de fluidos y resistencia de materiales.</li>
+                    <li><strong>Finanzas:</strong> Tasa de variación de activos y volatilidad bursátil.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Section_Title -->
+<div class="slide-container" id="slide12">
+    <!-- Synthesis & Final Conclusions -->
+    <div class="section-title-layout">
+        <div class="badge">Conclusiones</div>
+        <h2>Conclusión Final</h2>
+        <hr>
+        <p>El cálculo diferencial proporciona el lenguaje cuantitativo para transformar modelos estáticos en descripciones dinámicas e interpretables del mundo real.</p>
+    </div>
+</div>
+
+<!-- Slide 13: Q&A -->
+<div class="slide-container" id="slide13">
+    <!-- Q&A and Thank you slide -->
+    <div class="qa-layout">
+        <div class="badge">PUCMM - Cálculo Diferencial</div>
+        <h2>¡Muchas Gracias!</h2>
+        <p>¿Tienen alguna pregunta o comentario?</p>
+        <div class="contact-info">
+            Pontificia Universidad Católica Madre y Maestra | Grupo de Práctica
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container slide-attributions" id="slide-attributions-1"><h2 class="slide-title">Image Sources</h2><div class="content-area"><ul class="attribution-list"><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR-qhcqWLIF4LSYdPVcYlKKBALIiHsoIBN77pXEVFpKGqdFzMh0SH__ii76HEdE" alt="Thumbnail for www.geeksforgeeks.org"></div><div class="attribution__details"><p class="attribution__raw-url">https://media.geeksforgeeks.org/wp-content/uploads/20221021172109/ChemicalEffectsofElectricCurrent1.png</p><p class="attribution__title">Source: <a href="https://www.geeksforgeeks.org/physics/chemical-effects-of-electric-current/" target="_blank" class="attribution__link">www.geeksforgeeks.org</a></p></div></li><li class="attribution-list__item"><div class="attribution__thumbnail"><img class="attribution__thumbnail__image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzpoVU8PGULm4r3eT_hf3AMOoc_7cmYMcUTvdaY8F2Qlw_rdZxsGrQzuhmIp-8" alt="Thumbnail for www.malinc.se"></div><div class="attribution__details"><p class="attribution__raw-url">http://www.malinc.se/math/iframeImages/c_diffatpoint.png</p><p class="attribution__title">Source: <a href="http://www.malinc.se/math/calculus/diffatpointen.php" target="_blank" class="attribution__link">www.malinc.se</a></p></div></li></ul></div></div></body></html>
